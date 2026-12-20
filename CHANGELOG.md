@@ -5,6 +5,11 @@ Folio is in development), and this file follows [Keep a Changelog](https://keepa
 `versionCode` is derived from the version name ((MAJOR × 10000 + MINOR × 100 + PATCH) × 10 + HOTFIX), so every release sorts correctly and a fix on top of one has nine numbers of its own.
 Folio shows the newest section on the phone after an update, and every version under Settings › What's New › Version History.
 
+## [1.0.6] - Unreleased
+
+### Fixed
+- **Folder names match app names:** on Home, a folder's name sits at the same height as the app names beside it and uses the same text, instead of sitting lower with wider, lighter letters.
+
 ## [1.0.5] - 2026-11-20
 
 ### Fixed

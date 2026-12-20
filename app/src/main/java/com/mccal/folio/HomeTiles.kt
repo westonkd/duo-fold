@@ -291,9 +291,16 @@ internal fun FolderTile(folder: FolderEntry, apps: Map<String, AppEntry>, size: 
             }
             ArrivingIconBadge(total, look.badges, BadgeRed)
         }
-        if (labels) Text(folder.title, color = LocalHomeInk.current.primary, fontSize = HOME_LABEL_SP.sp, maxLines = 1,
-            overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(top = FolioSpace.TINY.dp))
+        if (labels) HomeLabel(folder.title, Modifier.padding(top = FolioSpace.TINY.dp, start = FolioSpace.HAIR.dp, end = FolioSpace.HAIR.dp))
     }
+}
+
+internal fun homeLabelStyle(ink: HomeInk) = TextStyle(color = ink.primary, fontSize = HOME_LABEL_SP.sp,
+    lineHeight = HOME_LABEL_LINE_SP.sp, textAlign = TextAlign.Center, shadow = ink.labelShadow)
+
+@Composable
+internal fun HomeLabel(text: String, modifier: Modifier = Modifier) {
+    Text(text, modifier, maxLines = 1, overflow = TextOverflow.Ellipsis, style = homeLabelStyle(LocalHomeInk.current))
 }
 
 @Composable
@@ -345,11 +352,9 @@ internal fun AppTile(app: AppEntry, size: Float, labels: Boolean, modifier: Modi
                 .pressFeedback(pressed || launching, lifted, size * ICON_CORNER_FRACTION), badge = true)
             if (onRemove != null) JiggleRemoveButton(stringResource(R.string.remove_from_home_2, app.label), onRemove = onRemove)
         }
-        val ink = LocalHomeInk.current
         if (labels) Row(Modifier.padding(top = FolioSpace.TINY.dp), verticalAlignment = Alignment.CenterVertically) {
             NewAppDot(app.packageName)
-            Text(app.label, color = ink.primary, fontSize = HOME_LABEL_SP.sp, lineHeight = HOME_LABEL_LINE_SP.sp, maxLines = 1,
-                overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center, style = TextStyle(shadow = ink.labelShadow))
+            HomeLabel(app.label)
         }
     }
 }
